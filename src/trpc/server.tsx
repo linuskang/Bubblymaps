@@ -32,11 +32,13 @@ export const trpc = createTRPCOptionsProxy({
 // Sends the request's queries to client components, pending ones too
 export const HydrateClient = unstable_createHydrateClient(getQueryClient);
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function prefetch<T extends ReturnType<TRPCQueryOptions<any>>>(
   queryOptions: T,
 ) {
   const queryClient = getQueryClient();
   if (queryOptions.queryKey[1]?.type === "infinite") {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     void queryClient.infiniteQuery(queryOptions as any).catch(noop);
   } else {
     void queryClient.query(queryOptions).catch(noop);

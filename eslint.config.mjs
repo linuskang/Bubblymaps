@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+
+    // Custom:
+    "generated/**",
+    "src/prisma/schema.d.ts",
+    "src/prisma/schema.json",
   ]),
 ]);
 
