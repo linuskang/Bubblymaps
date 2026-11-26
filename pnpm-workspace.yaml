@@ -1,0 +1,7 @@
+allowBuilds:
+  esbuild: false
+  sharp: false
+  unrs-resolver: false
+permissions:
+  prisma:
+    skills: false
